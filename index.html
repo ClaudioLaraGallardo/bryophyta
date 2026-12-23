@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bryophyta, el bosque</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--tinta:#eef0e6;--hondo:#0d100b}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--hondo);color:var(--tinta);font:500 17px/1.45 'Instrument Sans',system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;outline:none}canvas.lleva{cursor:grabbing}
+#puerta{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:18px;padding:clamp(22px,6vw,84px);background:linear-gradient(0deg,rgba(8,10,7,.9),rgba(8,10,7,.55) 38%,rgba(8,10,7,.04) 78%);transition:opacity 1.6s}
+#puerta.fuera{opacity:0;pointer-events:none}
+h1{font:800 clamp(62px,13vw,190px)/.86 'Big Shoulders Display',Impact,sans-serif;margin:0;letter-spacing:-.01em}
+#puerta p{margin:0;max-width:44ch;font-size:clamp(17px,1.5vw,21px);text-shadow:0 1px 10px rgba(0,0,0,.7)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}button:focus-visible{outline:2px solid var(--tinta);outline-offset:4px}
+#entrar{min-height:52px;padding:0 30px;background:var(--tinta);color:var(--hondo);font-weight:600;border-radius:3px}#entrar[disabled]{background:rgba(238,240,230,.22);color:var(--tinta);cursor:default}
+#marcas button{position:fixed;left:0;top:0;z-index:2;min-width:56px;min-height:56px;padding:0;display:grid;justify-items:center;gap:8px;will-change:transform;text-shadow:0 1px 10px #000,0 0 3px #000}
+#marcas i{width:30px;height:30px;border-radius:50%;border:2px solid var(--tinta);background:rgba(13,16,11,.28);box-shadow:0 0 14px rgba(0,0,0,.6);transition:transform .25s,background .25s}#marcas button:hover i,#marcas button:focus-visible i{transform:scale(1.35);background:rgba(238,240,230,.75)}
+#marcas span{white-space:nowrap;font-weight:600}
+#sonido{position:fixed;z-index:3;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));min-height:44px;padding:0 14px;text-shadow:0 1px 8px #000}
+#pista{position:fixed;z-index:2;left:50%;top:max(24px,env(safe-area-inset-top));transform:translateX(-50%);text-shadow:0 1px 8px #000,0 0 3px #000;transition:opacity 1.2s;opacity:0;pointer-events:none;text-align:center;width:max-content;max-width:calc(100vw - 40px)}#pista.va{opacity:1}
+#lugar{position:fixed;z-index:2;left:max(clamp(18px,3.4vw,64px),env(safe-area-inset-left));bottom:max(clamp(70px,5vw,72px),env(safe-area-inset-bottom));max-width:min(46ch,calc(100vw - 36px));pointer-events:none;text-shadow:0 1px 10px #000,0 0 3px rgba(0,0,0,.8);opacity:0;transition:opacity .9s}#lugar.va{opacity:1}
+#lugar h2{font:800 clamp(38px,4.6vw,76px)/.95 'Big Shoulders Display',Impact,sans-serif;margin:0 0 6px}#lugar p{margin:0;font-size:clamp(16px,1.2vw,19px)}
+body:not(.dentro) #marcas,body:not(.dentro) #sonido,body.viaja #marcas{visibility:hidden}
+</style></head><body>
+<canvas id="c" tabindex="0" aria-label="Bosque en 360 grados. Arrastra o usa las flechas para mirar."></canvas>
+<div id="marcas"></div><div id="lugar" aria-live="polite"><h2></h2><p></p></div><div id="pista" role="status"></div><button id="sonido" aria-pressed="true">Silenciar</button>
+<section id="puerta"><h1>Bryophyta</h1><p>Una nave de musgo, cemento y cromo en un bosque imaginado, inspirado en el sur de Chile. Recorre el paisaje en 360° y entra a ver lo que guarda en su interior.</p><button id="entrar" disabled>Cargando</button></section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+<script type="module" src="js/visor.js"></script></body></html>
